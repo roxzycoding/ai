@@ -2,43 +2,130 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================
+   Velora Styleguide
+   Farben: Light_Dark_Mode.pdf · Entscheidungen: M0 (01.12.2026)
+   ============================================================ */
+
 :root {
+  color-scheme: light;
+
+  /* Farben (Light) */
   --bg: #F7F7F5;
   --surface: #FFFFFF;
   --border: #E3E3DE;
   --text: #111111;
   --text2: #707070;
   --primary: #111111;
+  --primary-fg: #FFFFFF;   /* Text auf Primär-Buttons */
   --accent: #C6F432;
+  --accent-fg: #111111;    /* Text auf Lime */
   --error: #C93A3A;
+
+  /* Abstände (Achtung: 1 = größter Abstand) */
+  --space-1: 24px;
+  --space-2: 12px;
+  --space-3: 6px;
+
+  /* Schriftgrößen, Mobil (Typografie-Tabelle im PDF) */
+  --fs-h1: 32px;
+  --fs-h2: 24px;
+  --fs-h3: 20px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+}
+
+/* Schriftgrößen, Desktop (Breakpoint 768px ist meine Annahme) */
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 48px;
+    --fs-h2: 32px;
+    --fs-h3: 24px;
+    --fs-body: 17px;
+    --fs-small: 14px;
+  }
 }
 
 .dark {
+  color-scheme: dark;
+
+  /* Farben (Dark) */
   --bg: #0A0A0A;
   --surface: #161616;
   --border: #2A2A2A;
   --text: #F7F7F5;
   --text2: #9A9A9A;
-  --primary: #C6F432;
+  --primary: #F7F7F5;      /* Off-White, Standard in Dark */
+  --primary-fg: #111111;
   --accent: #C6F432;
+  --accent-fg: #111111;
   --error: #FF7A7A;
 }
 
+/* Dark: Auth- und Invite-Seiten bekommen Lime-Buttons.
+   Im Layout dieser Seiten: <div data-primary="lime"> ... </div> */
+.dark [data-primary="lime"] {
+  --primary: #C6F432;
+  --primary-fg: #111111;
+}
+
+/* Radien (@theme static: Variablen werden immer ausgegeben) */
+@theme static {
+  --radius-sm: 7px;
+  --radius-full: 999px;
+}
+
 @theme inline {
+  /* Farben → bg-bg, bg-surface, border-border, text-text, text-text2, bg-primary, text-primary-fg ... */
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-text: var(--text);
   --color-text2: var(--text2);
   --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
   --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
   --color-error: var(--error);
-  --font-sans: var(--font-geist-sans);
+
+  /* Schriften: Inter für alles, Mono bleibt vorerst Geist Mono */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+
+  /* Typo-Skala → text-h1, text-h2, text-h3, text-body, text-small */
+  --text-h1: var(--fs-h1);
+  --text-h1--line-height: 1.1;
+  --text-h2: var(--fs-h2);
+  --text-h2--line-height: 1.2;
+  --text-h3: var(--fs-h3);
+  --text-h3--line-height: 1.25;
+  --text-body: var(--fs-body);
+  --text-body--line-height: 1.5;
+  --text-small: var(--fs-small);
+  --text-small--line-height: 1.4;
+
+  /* Abstände → p-s1, gap-s2, m-s3 ... (die Standard-Skala p-1, p-2 bleibt unverändert) */
+  --spacing-s1: var(--space-1);
+  --spacing-s2: var(--space-2);
+  --spacing-s3: var(--space-3);
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading), Arial, Helvetica, sans-serif;
+    font-weight: 700;
+  }
+  h1 { font-size: var(--fs-h1); line-height: 1.1; }
+  h2 { font-size: var(--fs-h2); line-height: 1.2; }
+  h3 { font-size: var(--fs-h3); line-height: 1.25; }
 }
